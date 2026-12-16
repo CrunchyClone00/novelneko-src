@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+!.env.example
+api/config/config.php
+
+# Journaux et donnees des visiteurs
+*.log
+api/data/*
+!api/data/.htaccess
+
+# Oeuvres (PDF, chapitres, archives)
+lightnovels/**/volumes/
+webnovels/**/chapters/
+*.pdf
+*.zip
+*.rar
+
+# Sauvegardes et fichiers systeme
+*BACKUP*
+Thumbs.db
+desktop.ini
+.DS_Store

@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="NovelNeko est une plateforme non officielle dédiée à la lecture de Light Novels, Web Novels et Mangas traduits en français.">
+    <title>NovelNeko</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html, body {
+            height:100%;
+            scrollbar-width:none;
+            -ms-overflow-style:none;
+            zoom: 90%;
+        }
+        body::-webkit-scrollbar { display:none; }
+        body {
+            font-family:'Inter',sans-serif;
+            color:white;
+            background:#000;
+            min-height:100vh;
+            position:relative;
+            overflow-x:hidden;
+        }
+        .background {
+            position:fixed;
+            inset:0;
+            background:url('https://wallpapers.com/images/hd/blue-4k-space-nebula-hd-x8cxcv8kv8nifawc.jpg') center/cover no-repeat;
+            z-index:-3;
+        }
+        .glow-overlay {
+            position:fixed;
+            inset:0;
+            background:radial-gradient(circle at 50% 40%, rgba(0,255,150,0.12), transparent 60%),
+                       radial-gradient(circle at 20% 80%, rgba(100,200,255,0.08), transparent 70%);
+            z-index:-2;
+        }
+        .blur-layer {
+            position:fixed;
+            inset:0;
+            backdrop-filter:blur(80px);
+            z-index:-1;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            margin: 14px 18px;
+            padding: 10px 20px;
+            background: rgba(12, 12, 22, 0.62);
+            backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4),
+                        inset 0 1px 1px rgba(255,255,255,0.03);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1480px;
+            margin-left: auto;
+            margin-right: auto;
+            transition: all 0.35s ease;
+        }
+        header.scrolled {
+            margin: 0;
+            padding: 10px 24px;
+            background: rgba(8, 8, 18, 0.82);
+            border-color: rgba(140,140,160,0.14);
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 6px 28px rgba(0,0,0,0.5);
+        }
+        .logo {
+            font-size: clamp(24px, 5.5vw, 32px);
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            background: linear-gradient(90deg, #1C66B0, #1324D6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .desktop-nav { display: flex; gap: 34px; }
+        .desktop-nav a {
+            color: rgba(225,225,240,0.92);
+            font-weight: 500;
+            font-size: 15.5px;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.25s ease;
+        }
+        .desktop-nav a:hover, .desktop-nav a.active { color: #b0ffd8; text-shadow: 0 0 14px rgba(176,255,216,0.35); }
+        .desktop-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            width: 0;
+            height: 2.5px;
+            background: #b0ffd8;
+            border-radius: 2px;
+            transition: all 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+            transform: translateX(-50%);
+        }
+        .desktop-nav a:hover::after, .desktop-nav a.active::after { width: 70%; }
+        .right-icons { display: flex; align-items: center; gap: 20px; }
+
+        .search-button {
+            background: rgba(29, 111, 219, 0.3);
+            border: 1px solid rgba(88, 101, 242, 0.3);
+            padding: 12px 16px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-button:hover {
+            background: rgba(83, 85, 211, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(88, 101, 242, 0.2);
+        }
+
+        .search-button svg {
+            width: 20px;
+            height: 20px;
+            stroke: rgba(255,255,255,0.9);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .search-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .search-modal.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .search-content {
+            background: rgba(12, 12, 22, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .search-header h2 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #b0ffd8;
+            transform: rotate(90deg);
+        }
+
+        .search-input-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 18px 14px 44px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(176,255,216,0.4);
+            box-shadow: 0 0 20px rgba(176,255,216,0.15);
+        }
+
+        .search-icon-input {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(176,255,216,0.5);
+        }
+
+        .search-results {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .search-results::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .search-results::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .search-results::-webkit-scrollbar-thumb {
+            background: rgba(176,255,216,0.3);
+            border-radius: 3px;
+        }
+
+        .search-result-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+            text-decoration: none;
+            color: white;
+        }
+
+        .search-result-item:hover {
+            background: rgba(176,255,216,0.08);
+            border-color: rgba(176,255,216,0.2);
+        }
+
+        .search-result-img {
+            width: 50px;
+            height: 70px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .search-result-info {
+            flex: 1;
+        }
+
+        .search-result-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .search-result-type {
+            font-size: 13px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .search-result-chapters {
+            font-size: 12px;
+            color: #b0ffd8;
+            font-weight: 500;
+            margin-top: 4px;
+        }
+
+        .search-no-results {
+            text-align: center;
+            padding: 40px 20px;
+            color: rgba(255,255,255,0.6);
+            font-size: 16px;
+        }
+
+        .profile-icon, .hamburger { cursor: pointer; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; }
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: rgba(240,240,255,0.9);
+            border-radius: 2px;
+            transition: all 0.35s ease;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(7px,7px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(8px,-8px); }
+        .profile-icon svg { width: 30px; height: 30px; fill: white; transition: all 0.3s ease; }
+        .profile-icon:hover svg, .profile-icon.active svg { fill: #b0ffd8; filter: drop-shadow(0 0 8px rgba(176,255,216,0.55)); }
+        .profile-dropdown, .mobile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            margin-top: 14px;
+            background: rgba(18,18,28,0.94);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 16px;
+            padding: 16px 22px;
+            min-width: 210px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            z-index: 180;
+            opacity: 0;
+            transform: translateY(-12px);
+            pointer-events: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+        }
+        .profile-dropdown.active, .mobile-dropdown.active { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .profile-dropdown a, .mobile-dropdown a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            padding: 9px 0;
+            transition: all 0.22s ease;
+        }
+        .profile-dropdown a:hover, .mobile-dropdown a:hover { color: #b0ffd8; padding-left: 6px; }
+        .mobile-dropdown .join-discord {
+            background: rgba(88,101,242,0.3);
+            border: 1px solid rgba(88,101,242,0.5);
+            padding: 12px 24px;
+            border-radius: 999px;
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.98rem;
+        }
+        .hamburger { display: none; }
+        @media (max-width: 900px) {
+            .desktop-nav { display: none; }
+            .hamburger { display: flex; }
+            header { margin: 10px 12px; padding: 10px 16px; }
+        }
+        @media (max-width: 480px) { header { margin: 8px 10px; padding: 9px 14px; } }
+
+        /* Bannière de fermeture */
+        .closure-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1100;
+            background: linear-gradient(90deg, rgba(10,25,22,0.95), rgba(18,10,10,0.95));
+            border-bottom: 1px solid rgba(176,255,216,0.18);
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 18px rgba(0,0,0,0.4);
+        }
+        .closure-banner .cb-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ffb6b6;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .closure-banner .cb-countdown {
+            display: flex;
+            gap: 6px;
+            font-weight: 700;
+            color: #b0ffd8;
+            font-size: 13px;
+        }
+        .closure-banner .cb-countdown span.num {
+            color: #b0ffd8;
+        }
+        .closure-banner a.cb-discord {
+            background: rgba(88,101,242,0.35);
+            border: 1px solid rgba(88,101,242,0.5);
+            padding: 6px 16px;
+            border-radius: 999px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.25s ease;
+        }
+        .closure-banner a.cb-discord:hover {
+            background: rgba(88,101,242,0.55);
+        }
+        body.has-closure-banner header {
+            margin-top: calc(14px + 44px);
+        }
+        @media (max-width: 700px) {
+            .closure-banner { padding: 10px 10px; }
+            .closure-banner .cb-text { font-size: 12.5px; }
+            body.has-closure-banner header { margin-top: calc(10px + 70px); }
+        }
+
+        /* Styles de la popup Discord */
+        .discord-popup {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            background: rgba(0, 0, 0, 0.4);
+            animation: fadeIn 0.3s ease;
+            padding: 20px;
+        }
+        .discord-popup.active {
+            display: flex;
+        }
+        @keyframes slideUpPopup {
+            from {
+                transform: translateY(40px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .popup-content {
+            background: rgba(12, 12, 22, 0.62);
+            backdrop-filter: blur(16px) saturate(180%);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            padding: 48px 40px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4),
+                        inset 0 1px 1px rgba(255,255,255,0.03);
+            animation: slideUpPopup 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+            position: relative;
+        }
+        .popup-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            transition: all 0.25s ease;
+        }
+        .popup-close:hover {
+            background: rgba(176, 255, 216, 0.1);
+            border-color: rgba(176, 255, 216, 0.2);
+            transform: rotate(90deg);
+            box-shadow: 0 0 12px rgba(176, 255, 216, 0.15);
+        }
+        .popup-close::before,
+        .popup-close::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 2px;
+            background: rgba(225, 225, 240, 0.7);
+            border-radius: 1px;
+        }
+        .popup-close::before {
+            transform: rotate(45deg);
+        }
+        .popup-close::after {
+            transform: rotate(-45deg);
+        }
+        .popup-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 28px;
+            background: rgba(176, 255, 216, 0.08);
+            border: 1.5px solid rgba(176, 255, 216, 0.15);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            box-shadow: 0 0 20px rgba(176, 255, 216, 0.1);
+        }
+        .popup-title {
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 14px;
+            background: linear-gradient(90deg, #b0ffd8, #00ffaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(176, 255, 216, 0.15);
+        }
+        .popup-message {
+            text-align: center;
+            color: rgba(225, 225, 240, 0.85);
+            font-size: 15.5px;
+            line-height: 1.7;
+            margin-bottom: 36px;
+        }
+        .popup-buttons {
+            display: flex;
+            gap: 14px;
+            flex-direction: column;
+        }
+        .popup-btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+        }
+        .popup-btn-discord {
+            background: rgba(176, 255, 216, 0.12);
+            color: #b0ffd8;
+            border: 1px solid rgba(176, 255, 216, 0.25);
+            box-shadow: 0 4px 16px rgba(176, 255, 216, 0.1);
+        }
+        .popup-btn-discord:hover {
+            transform: translateY(-2px);
+            background: rgba(176, 255, 216, 0.18);
+            border-color: rgba(176, 255, 216, 0.4);
+            box-shadow: 0 8px 24px rgba(176, 255, 216, 0.2);
+            color: white;
+            text-shadow: 0 0 14px rgba(176,255,216,0.35);
+        }
+        .popup-btn-close {
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(225, 225, 240, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        .popup-btn-close:hover {
+            background: rgba(176, 255, 216, 0.08);
+            color: #b0ffd8;
+            border-color: rgba(176, 255, 216, 0.2);
+            box-shadow: 0 4px 12px rgba(176, 255, 216, 0.1);
+        }
+        @media (max-width: 600px) {
+            .popup-content {
+                padding: 36px 28px;
+                border-radius: 16px;
+            }
+            .popup-title {
+                font-size: 24px;
+            }
+            .popup-message {
+                font-size: 14.5px;
+            }
+            .popup-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 32px;
+            }
+        }
+
+        .join-discord {
+            background: rgba(29, 111, 219, 0.774); 
+            border: 1px solid rgba(88, 101, 242, 0.4);
+            padding: 12px 28px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .join-discord:hover {
+            background: rgba(83, 85, 211, 0.548);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(88, 101, 242, 0.3);
+        }
+
+        .hero {
+            min-height: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            text-align: center;
+            padding: 0 5vw;
+            margin-top: 100px;
+        }
+        .hero h1 {
+            display: none;
+        }
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 60px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 4rem auto 2rem;
+            padding: 0 20px;
+        }
+
+        .releases-section {
+            width: 100%;
+            text-align: left;
+        }
+        .releases-section h2 {
+            font-size: clamp(28px, 5vw, 42px);
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(90deg, #b0ffd8, #00ffaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(176, 255, 216, 0.25);
+        }
+        .releases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px 16px;
+            width: 100%;
+        }
+        .release-card {
+            position: relative;
+            background: rgba(15, 15, 35, 0.65);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(176, 255, 216, 0.08);
+            transition: all 0.28s ease;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.35);
+            cursor: pointer;
+        }
+        .release-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            border-color: rgba(176, 255, 216, 0.35);
+            box-shadow: 0 18px 45px rgba(0,0,0,0.5),
+                        0 0 30px rgba(176, 255, 216, 0.18);
+        }
+        .release-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+        }
+        .new-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: linear-gradient(135deg, #00ffaa, #00c896);
+            color: #000;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 200, 150, 0.4);
+            z-index: 2;
+        }
+        .release-info {
+            padding: 14px 12px;
+            text-align: center;
+        }
+        .release-info h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.3;
+            color: #f0f0ff;
+        }
+        .chapter {
+            font-size: 0.92rem;
+            color: #b0ffd8;
+            font-weight: 500;
+        }
+        .date {
+            font-size: 0.82rem;
+            color: rgba(240,240,255,0.65);
+            margin-top: 4px;
+        }
+        @media (max-width: 600px) {
+            .releases-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 16px 12px;
+            }
+            .release-card img {
+                height: 220px;
+            }
+        }
+        .most-viewed-section { width:100%; text-align:left; }
+        .most-viewed-section h2 { font-size:32px; line-height:1.3; font-weight:700; margin-bottom:1.2rem; color:#b0ffd8; }
+        .most-viewed-section .release-card { display:block; color:inherit; text-decoration:none; }
+        .most-viewed-section .release-card:focus-visible { outline:2px solid #b0ffd8; outline-offset:4px; }
+        .most-viewed-section .views-badge { position:absolute; top:12px; right:12px; z-index:2; max-width:calc(100% - 24px); padding:6px 9px; border:1px solid rgba(176,255,216,.25); border-radius:6px; background:rgba(10,25,22,.88); backdrop-filter:blur(8px); color:#b0ffd8; font-size:12px; font-weight:700; overflow-wrap:anywhere; }
+        .most-viewed-message { grid-column:1/-1; text-align:center; color:#aaa; padding:2rem 0; }
+        .most-viewed-message.error { color:#ff6b6b; }
+        @media(max-width:600px) { .most-viewed-section h2 { font-size:26px; } }
+    </style>
+    <link rel="stylesheet" href="halloween.css">
+</head>
+<body class="has-closure-banner">
+    <div class="background"></div>
+    <div class="glow-overlay"></div>
+    <div class="blur-layer"></div>
+
+    <!-- Bannière de fermeture -->
+    <div class="closure-banner" id="closureBanner">
+        <div class="cb-text">
+            NovelNeko ferme définitivement dans
+            <span class="cb-countdown" id="cbCountdown">
+                <span><span class="num" id="cb-days">--</span>j</span>
+                <span><span class="num" id="cb-hours">--</span>h</span>
+                <span><span class="num" id="cb-minutes">--</span>m</span>
+                <span><span class="num" id="cb-seconds">--</span>s</span>
+            </span>
+        </div>
+        <a class="cb-discord" href="https://discord.gg/AvEtEudWcq" target="_blank" rel="noopener">Rejoindre le Discord</a>
+    </div>
+
+    <!-- Popup Discord -->
+    <div class="discord-popup" id="discordPopup">
+        <div class="popup-content">
+            <div class="popup-close" id="closePopup"></div>
+            <div class="popup-icon">⚠️</div>
+            <h2 class="popup-title">Fermeture de NovelNeko</h2>
+            <p class="popup-message">
+                NovelNeko ferme définitivement le <strong>11/11/2026 à 13:16</strong>.<br>
+                Rejoignez le Discord pour en savoir plus et suivre les dernières infos avant la fermeture.
+            </p>
+            <div class="popup-buttons">
+                <button class="popup-btn popup-btn-discord" id="discordButton">
+                    Rejoindre le Discord
+                </button>
+                <button class="popup-btn popup-btn-close" id="closeButton">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-content">
+            <div class="search-header">
+                <h2>Rechercher</h2>
+                <button class="close-btn" id="closeSearch">&times;</button>
+            </div>
+            <div class="search-input-container">
+                <svg class="search-icon-input" viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="8" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                    <path d="m21 21-4.35-4.35" stroke="currentColor" stroke-width="2" fill="none"></path>
+                </svg>
+                <input 
+                    type="text" 
+                    class="search-input" 
+                    id="searchInput" 
+                    placeholder="Chercher une œuvre..."
+                    autocomplete="off"
+                >
+            </div>
+            <div class="search-results" id="searchResults">
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">NovelNeko</div>
+        <nav class="desktop-nav">
+            <a href="/">Accueil</a>
+            <a href="./lightnovels/">Light-Novels</a>
+            <a href="./webnovels/">Web-Novels</a>
+            <a href="./manga/">Mangas</a>
+            <a href="./assistance/">Assistance</a>
+        </nav>
+        <div class="right-icons">
+            <button class="search-button" id="searchButton">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+            </button>
+            <div class="profile-wrap" id="profileWrap"></div>
+            <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+        </div>
+        <div class="mobile-dropdown" id="mobileDropdown">
+            <a href="index.html">Accueil</a>
+            <a href="./lightnovels/">Light-Novels</a>
+            <a href="./webnovels/">Web-Novels</a>
+            <a href="./manga/">Mangas</a>
+            <a href="./assistance/">Assistance</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>NovelNeko</h1>
+
+        <div class="content-wrapper">
+            <section class="resume-section" id="resumeReadingSection" hidden>
+                <h2>Reprendre la lecture</h2>
+                <div class="resume-grid" id="resumeReadingGrid"></div>
+            </section>
+            <div class="releases-section">
+                <h2>Dernières sorties</h2>
+                <div class="releases-grid" id="releasesGrid">
+                </div>
+            </div>
+            <section class="most-viewed-section" aria-labelledby="mostViewedTitle">
+                <h2 id="mostViewedTitle">Les œuvres les plus vues</h2>
+                <div class="releases-grid" id="mostViewedGrid" aria-live="polite"></div>
+            </section>
+        </div>
+    </section>
+
+<script src="auth.js"></script>
+<script>
+    // Compte à rebours de fermeture
+    const closureTarget = new Date("2026-11-11T13:16:00").getTime();
+    function updateClosureCountdown() {
+        const now = new Date().getTime();
+        const distance = closureTarget - now;
+        const daysEl = document.getElementById("cb-days");
+        const hoursEl = document.getElementById("cb-hours");
+        const minutesEl = document.getElementById("cb-minutes");
+        const secondsEl = document.getElementById("cb-seconds");
+        if (!daysEl) return;
+        if (distance <= 0) {
+            daysEl.textContent = "0";
+            hoursEl.textContent = "0";
+            minutesEl.textContent = "0";
+            secondsEl.textContent = "0";
+            document.querySelector(".closure-banner .cb-text").innerHTML = "⚠️ NovelNeko a fermé ses portes définitivement.";
+            clearInterval(closureInterval);
+            return;
+        }
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        daysEl.textContent = days;
+        hoursEl.textContent = hours;
+        minutesEl.textContent = minutes;
+        secondsEl.textContent = seconds;
+    }
+    updateClosureCountdown();
+    const closureInterval = setInterval(updateClosureCountdown, 1000);
+
+    const discordPopup = document.getElementById('discordPopup');
+    const closePopup = document.getElementById('closePopup');
+    const closeButton = document.getElementById('closeButton');
+    const discordButton = document.getElementById('discordButton');
+
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            discordPopup.classList.add('active');
+        }, 1000); 
+    });
+
+    closeButton.addEventListener('click', () => {
+        discordPopup.classList.remove('active');
+        localStorage.setItem('discordPopupClosed', 'true');
+    });
+
+    closePopup.addEventListener('click', () => {
+        discordPopup.classList.remove('active');
+        localStorage.setItem('discordPopupClosed', 'true');
+    });
+
+    discordButton.addEventListener('click', () => {
+        window.open('https://discord.gg/AvEtEudWcq', '_blank');
+        discordPopup.classList.remove('active');
+        localStorage.setItem('discordPopupClosed', 'true');
+    });
+
+    discordPopup.addEventListener('click', (e) => {
+        if (e.target === discordPopup) {
+            discordPopup.classList.remove('active');
+            localStorage.setItem('discordPopupClosed', 'true');
+        }
+    });
+
+    if (localStorage.getItem('discordPopupClosed') === 'true') {
+    }
+
+    const searchButton = document.getElementById('searchButton');
+    const searchModal = document.getElementById('searchModal');
+    const closeSearch = document.getElementById('closeSearch');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    let allWorks = [];
+
+    async function loadAllWorks() {
+      try {
+        try {
+          const lnResponse = await fetch('./lightnovels/lightnovel.json?v=' + Date.now(), { cache: 'no-store' });
+          if (lnResponse.ok) {
+            const lightnovels = await lnResponse.json();
+            allWorks.push(...lightnovels.map(ln => ({
+              title: ln.title,
+              image: './lightnovels/' + ln.image,
+              link: './lightnovels/' + (ln.link || '#'),
+              subtitle: ln.subtitle,
+              type: 'Light-Novel'
+            })));
+          }
+        } catch (e) {
+          console.warn('⚠️ Erreur lightnovel.json:', e.message);
+        }
+
+        try {
+          const wnResponse = await fetch('./webnovels/webnovel.json?v=' + Date.now(), { cache: 'no-store' });
+          if (wnResponse.ok) {
+            const webnovels = await wnResponse.json();
+            allWorks.push(...webnovels.map(wn => ({
+              title: wn.title,
+              image: './webnovels/' + wn.image,
+              link: './webnovels/' + (wn.link || '#'),
+              subtitle: wn.subtitle,
+              type: 'Web-Novel'
+            })));
+          }
+        } catch (e) {
+          console.warn('⚠️ Erreur webnovel.json:', e.message);
+        }
+
+        try {
+          const mgResponse = await fetch('./manga/manga.json?v=' + Date.now(), { cache: 'no-store' });
+          if (mgResponse.ok) {
+            const manga = await mgResponse.json();
+            allWorks.push(...manga.map(m => ({
+              title: m.title,
+              image: './manga/' + m.image,
+              link: './manga/' + (m.link || '#'),
+              subtitle: m.subtitle,
+              type: 'Manga'
+            })));
+          }
+        } catch (e) {
+          console.warn('⚠️ Erreur manga.json:', e.message);
+        }
+
+      } catch (error) {
+        console.error('Erreur globale:', error);
+      }
+    }
+
+    function performSearch(query) {
+      searchResults.innerHTML = '';
+
+      if (!query.trim()) {
+        return;
+      }
+
+      const lowerQuery = query.toLowerCase();
+      const filtered = allWorks.filter(work => 
+        work.title.toLowerCase().includes(lowerQuery) ||
+        (work.subtitle && work.subtitle.toLowerCase().includes(lowerQuery))
+      );
+
+      if (filtered.length === 0) {
+        searchResults.innerHTML = '<div class="search-no-results">Aucune œuvre trouvée</div>';
+        return;
+      }
+
+      filtered.forEach(work => {
+        const resultItem = document.createElement('a');
+        resultItem.href = work.link;
+        resultItem.className = 'search-result-item';
+        resultItem.innerHTML = `
+          <img src="${work.image}" alt="${work.title}" class="search-result-img" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23333%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2214%22 fill=%22%23999%22 text-anchor=%22middle%22 dy=%22.3em%22%3ENo Image%3C/text%3E%3C/svg%3E'">
+          <div class="search-result-info">
+            <div class="search-result-title">${work.title}</div>
+            <div class="search-result-type">${work.type}</div>
+            <div class="search-result-chapters">${work.subtitle}</div>
+          </div>
+        `;
+        searchResults.appendChild(resultItem);
+      });
+    }
+
+    searchButton.addEventListener('click', () => {
+      searchModal.classList.add('active');
+      searchInput.focus();
+      document.body.style.overflow = 'hidden';
+    });
+
+    closeSearch.addEventListener('click', () => {
+      searchModal.classList.remove('active');
+      searchInput.value = '';
+      searchResults.innerHTML = '';
+      document.body.style.overflow = 'auto';
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      performSearch(e.target.value);
+    });
+
+    searchModal.addEventListener('click', (e) => {
+      if (e.target === searchModal) {
+        searchModal.classList.remove('active');
+        searchInput.value = '';
+        searchResults.innerHTML = '';
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        searchModal.classList.add('active');
+        searchInput.focus();
+        document.body.style.overflow = 'hidden';
+      }
+      if (e.key === 'Escape' && searchModal.classList.contains('active')) {
+        searchModal.classList.remove('active');
+        searchInput.value = '';
+        searchResults.innerHTML = '';
+        document.body.style.overflow = 'auto';
+      }
+    });
+
+    window.addEventListener('load', () => {
+      loadAllWorks();
+    });
+
+window.history.scrollRestoration = 'manual';
+window.addEventListener('load', () => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+});
+
+    const hamburger = document.getElementById('hamburger');
+    const mobileDropdown = document.getElementById('mobileDropdown');
+
+    if (hamburger && mobileDropdown) {
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            mobileDropdown.classList.toggle('active');
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        if (!hamburger.contains(e.target) && !mobileDropdown.contains(e.target)) {
+            hamburger.classList.remove('active');
+            mobileDropdown.classList.remove('active');
+        }
+    });
+
+    const sortiesJSONUrl = "sorties/sorties.json";
+    const releasesGrid = document.getElementById("releasesGrid");
+
+    function getRelativeDate(dateString) {
+        if (!dateString || typeof dateString !== "string") return "Date inconnue";
+        const trimmed = dateString.trim();
+
+        const formats = [
+            { regex: /^\d{4}-\d{2}-\d{2}$/, parse: s => new Date(s) },
+            { regex: /^\d{2}\/\d{2}\/\d{4}$/, parse: s => { const [d,m,y] = s.split('/'); return new Date(y, m-1, d); }},
+            { regex: /^\d{4}\/\d{2}\/\d{2}$/, parse: s => { const [y,m,d] = s.split('/'); return new Date(y, m-1, d); }}
+        ];
+
+        for (const { regex, parse } of formats) {
+            if (regex.test(trimmed)) {
+                const date = parse(trimmed);
+                if (!isNaN(date.getTime())) {
+                    const now = new Date();
+                    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                    const updateDay = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+                    const deltaDays = Math.floor((today - updateDay) / 86400000);
+
+                    if (deltaDays === 0) return "Aujourd'hui";
+                    if (deltaDays === 1) return "Hier";
+                    if (deltaDays < 30) return `Il y a ${deltaDays} j`;
+                    if (deltaDays < 365) return `Il y a ${Math.round(deltaDays/30)} mois`;
+                    return `Il y a ${Math.floor(deltaDays/365)} an${Math.floor(deltaDays/365)>1?'s':''}`;
+                }
+            }
+        }
+        return trimmed;
+    }
+
+    function createReleaseCard(release) {
+        const card = document.createElement("div");
+        card.className = "release-card";
+
+        if (release.link) {
+            card.onclick = () => window.location.href = release.link;
+        }
+
+        const badgeHTML = release.badge ? `<div class="new-badge">${release.badge}</div>` : '';
+
+        card.innerHTML = `
+            ${badgeHTML}
+            <img src="${release.image}" alt="${release.title}" loading="lazy">
+            <div class="release-info">
+                <h3>${release.title}</h3>
+                <div class="chapter">${release.chapter}</div>
+                <div class="date">${getRelativeDate(release.date)}</div>
+            </div>
+        `;
+
+        return card;
+    }
+
+    function obtenirNavigateur() {
+        const ua = navigator.userAgent;
+
+        if (ua.includes("Firefox/")) return "Firefox";
+        if (ua.includes("Edg/")) return "Edge";
+        if (ua.includes("Chrome/")) return "Chrome";
+        if (ua.includes("Safari/") && !ua.includes("Chrome")) return "Safari";
+        if (ua.includes("OPR/") || ua.includes("Opera")) return "Opera";
+
+        return "Navigateur inconnu";
+    }
+
+    function obtenirOS() {
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+
+        if (/windows phone/i.test(ua)) return "Windows Phone";
+        if (/android/i.test(ua)) return "Android";
+        if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) return "iOS";
+        if (/Macintosh/i.test(ua) && 'ontouchend' in document) return "iPadOS";
+        if (/Mac/i.test(ua)) return "macOS";
+        if (/Win/i.test(ua)) return "Windows";
+        if (/Linux/i.test(ua)) return "Linux";
+
+        return "Système inconnu";
+    }
+    async function enregistrerConnexion() {
+        const payload = {
+            url: window.location.href,
+            page: document.title,
+            referrer: document.referrer,
+            userAgent: navigator.userAgent,
+            language: navigator.language || 'Inconnue',
+            os: obtenirOS(),
+            browser: obtenirNavigateur()
+        };
+
+        try {
+            await fetch('api/log/connection.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+                keepalive: true
+            });
+        } catch (error) { }
+    }
+
+    enregistrerConnexion();
+
+    async function loadReleases() {
+        if (!releasesGrid) return;
+
+        try {
+            releasesGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#aaa; padding:2rem 0;">Chargement des dernières sorties...</p>';
+
+            const response = await fetch(sortiesJSONUrl + '?v=' + Date.now(), { cache: 'no-store' });
+
+            if (!response.ok) {
+                throw new Error(`Erreur ${response.status}`);
+            }
+
+            const releases = await response.json();
+
+            releasesGrid.innerHTML = "";
+
+            if (!releases || releases.length === 0) {
+                releasesGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#888; padding:2rem 0;">Aucune sortie récente pour le moment</p>';
+                return;
+            }
+
+            releases.forEach(release => {
+                releasesGrid.appendChild(createReleaseCard(release));
+            });
+
+        } catch (error) {
+            console.error("Erreur chargement sorties:", error);
+
+            releasesGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#ff6b6b; padding:2rem 0;">Impossible de charger les sorties pour le moment</p>';
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", loadReleases);
+
+    function formatViewCount(value) {
+        const count = Math.max(0, Number(value) || 0);
+        if (count >= 1000000) return (count / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+        if (count >= 1000) return (count / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+        return String(count);
+    }
+
+    async function loadMostViewed() {
+        const grid = document.getElementById('mostViewedGrid');
+        if (!grid) return;
+        const message = (text, error = false) => {
+            const p = document.createElement('p');
+            p.className = 'most-viewed-message' + (error ? ' error' : '');
+            p.textContent = text;
+            grid.replaceChildren(p);
+        };
+        grid.setAttribute('aria-busy', 'true');
+        message('Chargement des œuvres les plus vues...');
+        try {
+            const response = await fetch('api/log/top-views.php', {cache:'no-store'});
+            if (!response.ok) throw new Error('Classement indisponible');
+            const data = await response.json();
+            if (!Array.isArray(data.items)) throw new Error('Classement invalide');
+            if (!data.items.length) { message('Aucune vue enregistrée pour le moment'); return; }
+            const labels = {'light-novel':'Light Novel','web-novel':'Web Novel',manga:'Manga'};
+            const cards = data.items.slice(0, 10).map(work => {
+                const href = new URL(work.link, location.href);
+                const cover = new URL(work.image, location.href);
+                if (href.origin !== location.origin || cover.origin !== location.origin) throw new Error('Lien de classement invalide');
+                const card = document.createElement('a');
+                card.className = 'release-card'; card.href = href.href;
+                const img = document.createElement('img');
+                img.src = cover.href; img.alt = work.title; img.loading = 'lazy';
+                const badge = document.createElement('span');
+                const viewLabel = Number(work.views) === 1 ? ' vue' : ' vues';
+                badge.className = 'views-badge'; badge.textContent = formatViewCount(work.views) + viewLabel;
+                badge.setAttribute('aria-label', new Intl.NumberFormat('fr').format(work.views) + viewLabel);
+                const info = document.createElement('div'); info.className = 'release-info';
+                const title = document.createElement('h3'); title.textContent = work.title;
+                const category = document.createElement('div'); category.className = 'chapter'; category.textContent = labels[work.type] || work.type;
+                info.append(title, category); card.append(img, badge, info); return card;
+            });
+            grid.replaceChildren(...cards);
+        } catch (error) {
+            message('Impossible de charger les œuvres les plus vues pour le moment', true);
+        } finally { grid.setAttribute('aria-busy', 'false'); }
+    }
+    document.addEventListener('DOMContentLoaded', loadMostViewed);
+
+    document.addEventListener('selectstart', e => e.preventDefault());
+
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    document.addEventListener('keydown', e => {
+        if (e.ctrlKey && ['c','s','u'].includes(e.key.toLowerCase())) {
+            e.preventDefault();
+        }
+    });
+</script>
+</body></html>

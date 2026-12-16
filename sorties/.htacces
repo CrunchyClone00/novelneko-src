@@ -1,0 +1,9 @@
+<Files ".env">
+    Order allow,deny
+    Deny from all
+</Files>
+
+<Files "ajouter-sortie.php">
+    AuthType Basic
+    AuthName "Accès Restreint"
+</Files>

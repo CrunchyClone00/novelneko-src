@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NovelFrance</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html, body {
+      height: 100%;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      zoom: 90%;
+    }
+    
+    body::-webkit-scrollbar { display: none; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      color: white;
+      background: #000;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    .background {
+      position: fixed;
+      inset: 0;
+      background: url('https://wallpapers.com/images/hd/blue-4k-space-nebula-hd-x8cxcv8kv8nifawc.jpg') center/cover no-repeat;
+      z-index: -3;
+      opacity: 0.4;
+    }
+    
+    .glow-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(0, 255, 200, 0.15), transparent 60%),
+                  radial-gradient(circle at 20% 80%, rgba(100, 200, 255, 0.1), transparent 70%),
+                  radial-gradient(circle at 80% 20%, rgba(100, 150, 255, 0.08), transparent 60%);
+      z-index: -2;
+    }
+    
+    .blur-layer {
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(80px);
+      z-index: -1;
+    }
+    
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5vw;
+    }
+    
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      max-width: 580px;
+      width: 100%;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .hero-title {
+      font-size: clamp(36px, 7vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #b0ffd8, #00ffaa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+      text-shadow: 0 0 30px rgba(176, 255, 216, 0.2);
+    }
+    
+    .hero-subtitle {
+      font-size: 16px;
+      color: rgba(240, 240, 255, 0.8);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    
+    .form-container {
+      background: rgba(15, 15, 35, 0.65);
+      border: 1px solid rgba(176, 255, 216, 0.15);
+      border-radius: 20px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 50px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(176, 255, 216, 0.1);
+      width: 100%;
+      transition: all 0.35s ease;
+    }
+    
+    .form-container:hover {
+      border-color: rgba(176, 255, 216, 0.3);
+      box-shadow: 0 16px 60px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(176, 255, 216, 0.15);
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+    }
+    
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+    
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: rgba(240, 240, 255, 0.95);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.9;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(176, 255, 216, 0.2);
+      border-radius: 12px;
+      background: rgba(30, 30, 60, 0.6);
+      color: white;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+    
+    input::placeholder {
+      color: rgba(240, 240, 255, 0.4);
+      font-weight: 400;
+    }
+    
+    input:hover, select:hover {
+      background: rgba(40, 40, 80, 0.8);
+      border-color: rgba(176, 255, 216, 0.35);
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      background: rgba(50, 50, 100, 0.9);
+      border-color: rgba(176, 255, 216, 0.6);
+      box-shadow: 0 0 0 3px rgba(176, 255, 216, 0.15);
+    }
+    
+    .chapter-info {
+      background: rgba(40, 40, 80, 0.4);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #b0ffd8;
+      margin-top: 8px;
+      border: 1px solid rgba(176, 255, 216, 0.2);
+    }
+    
+    .mode-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    
+    .mode-btn {
+      padding: 14px 16px;
+      border: 1.5px solid rgba(176, 255, 216, 0.2);
+      background: rgba(30, 30, 60, 0.6);
+      color: rgba(240, 240, 255, 0.8);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .mode-btn:hover {
+      background: rgba(50, 50, 100, 0.8);
+      border-color: rgba(176, 255, 216, 0.4);
+      transform: translateY(-2px);
+    }
+    
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(0, 255, 200, 0.4), rgba(0, 255, 170, 0.3));
+      border-color: rgba(176, 255, 216, 0.8);
+      color: #b0ffd8;
+      box-shadow: 0 8px 24px rgba(0, 255, 200, 0.25), inset 0 1px 1px rgba(176, 255, 216, 0.2);
+      text-shadow: 0 0 12px rgba(176, 255, 216, 0.4);
+    }
+    
+    .range-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+      opacity: 0.3;
+      pointer-events: none;
+      transition: all 0.35s ease;
+    }
+    
+    .range-inputs.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    
+    .progress-section {
+      display: none;
+      margin-bottom: 32px;
+    }
+    
+    .progress-section.active {
+      display: block;
+      animation: slideInDown 0.4s ease;
+    }
+    
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .progress-bar-container {
+      background: rgba(40, 40, 80, 0.6);
+      border-radius: 12px;
+      height: 8px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(176, 255, 216, 0.15);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #00ffcc, #00ffaa, #00ff88);
+      width: 0%;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 20px rgba(0, 255, 170, 0.8);
+      border-radius: 12px;
+    }
+    
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(240, 240, 255, 0.8);
+      font-size: 13px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    
+    .progress-percent {
+      font-weight: 800;
+      color: #b0ffd8;
+      font-size: 16px;
+      text-shadow: 0 0 10px rgba(176, 255, 216, 0.4);
+    }
+    
+    .status-text {
+      color: rgba(240, 240, 255, 0.75);
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+    
+    .download-btn {
+      width: 100%;
+      padding: 14px 24px;
+      border: none;
+      background: linear-gradient(135deg, rgba(0, 255, 200, 0.5), rgba(0, 255, 170, 0.4));
+      color: white;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      box-shadow: 0 8px 24px rgba(0, 255, 170, 0.3);
+      position: relative;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      border: 1.5px solid rgba(176, 255, 216, 0.4);
+    }
+    
+    .download-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transition: left 0.5s;
+    }
+    
+    .download-btn:hover:not(:disabled)::before {
+      left: 100%;
+    }
+    
+    .download-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 255, 170, 0.45);
+      background: linear-gradient(135deg, rgba(0, 255, 200, 0.6), rgba(0, 255, 170, 0.5));
+      border-color: rgba(176, 255, 216, 0.7);
+    }
+    
+    .download-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    
+    .download-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .file-info {
+      background: rgba(30, 30, 60, 0.6);
+      border: 1.5px solid rgba(176, 255, 216, 0.15);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 28px;
+      color: rgba(240, 240, 255, 0.75);
+      font-size: 14px;
+      line-height: 1.8;
+      display: none;
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 1px rgba(176, 255, 216, 0.1);
+    }
+    
+    .file-info.active {
+      display: block;
+      animation: slideInUp 0.4s ease;
+    }
+    
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .file-item {
+      padding: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+    
+    .file-icon {
+      color: #b0ffd8;
+      font-size: 18px;
+      text-shadow: 0 0 8px rgba(176, 255, 216, 0.4);
+    }
+    
+    .success-msg {
+      color: #00ffaa;
+      font-weight: 800;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(0, 255, 170, 0.25);
+      display: none;
+      animation: slideInUp 0.4s ease;
+      text-shadow: 0 0 12px rgba(0, 255, 170, 0.4);
+    }
+    
+    .success-msg.active {
+      display: block;
+    }
+    
+    .error-msg {
+      color: #ff6b6b;
+      font-weight: 700;
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: rgba(255, 107, 107, 0.12);
+      border: 1.5px solid rgba(255, 107, 107, 0.25);
+      border-radius: 10px;
+      display: none;
+      font-size: 13px;
+    }
+    
+    .error-msg.active {
+      display: block;
+      animation: slideInUp 0.3s ease;
+    }
+    
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 120px;
+        min-height: auto;
+        padding-bottom: 40px;
+      }
+      
+      .form-container {
+        padding: 24px;
+      }
+      
+      .hero-title {
+        font-size: 32px;
+      }
+      
+      .mode-selector {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background"></div>
+  <div class="glow-overlay"></div>
+  <div class="blur-layer"></div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <h1 class="hero-title">NovelFrance</h1>
+      </div>
+
+      <div class="form-container">
+        <div class="form-group">
+          <label for="novel-url">🔗 URL du novel</label>
+          <input
+            id="novel-url"
+            type="url"
+            value="https://novelfrance.fr/novel/rezero-kara-hajimeru-isekai-seikatsu"
+            placeholder="https://novelfrance.fr/novel/..."
+            onchange="detectChapters()"
+          />
+          <div id="chapter-info" class="chapter-info" style="display: none;">
+            Détection en cours... ⏳
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="total-chapters">📊 Nombre total de chapitres</label>
+          <input
+            id="total-chapters"
+            type="number"
+            value="667"
+            min="1"
+            max="9999"
+            onchange="updateEstimatedSize()"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>📥 Mode de téléchargement</label>
+          <div class="mode-selector">
+            <button class="mode-btn active" onclick="selectMode('all')">Tous</button>
+            <button class="mode-btn" onclick="selectMode('test')">Test (1-10)</button>
+            <button class="mode-btn" onclick="selectMode('range')">Plage</button>
+            <button class="mode-btn" onclick="selectMode('single')">Un seul</button>
+          </div>
+        </div>
+
+        <div class="range-inputs" id="range-inputs">
+          <input type="number" id="start-ch" placeholder="De" min="1" value="1" onchange="updateEstimatedSize()" />
+          <input type="number" id="end-ch" placeholder="À" min="1" value="100" onchange="updateEstimatedSize()" />
+        </div>
+
+        <div class="range-inputs" id="single-input">
+          <input type="number" id="single-ch" placeholder="Numéro" min="1" value="1" style="grid-column: 1 / -1;" onchange="updateEstimatedSize()" />
+        </div>
+
+        <div class="progress-section" id="progress-section">
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <div class="progress-info">
+            <span id="progress-text">0/0 chapitres</span>
+            <span class="progress-percent"><span id="progress-percent">0</span>%</span>
+          </div>
+          <div class="status-text" id="status-text">Préparation du téléchargement...</div>
+        </div>
+
+        <button class="download-btn" id="download-btn" onclick="startDownload()">
+          Démarrer le téléchargement
+        </button>
+
+        <div class="error-msg" id="error-msg"></div>
+
+        <div class="file-info" id="file-info">
+          <div class="file-item">
+            <span class="file-icon">📦</span>
+            <span id="file-name">archive.zip</span>
+            <span id="file-size" style="color: rgba(255,255,255,0.5); font-size: 12px; margin-left: auto;">~50 MB</span>
+          </div>
+          <div class="success-msg" id="success-msg">
+            ✓ Téléchargement réussi ! Le fichier .zip est en cours de téléchargement...
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <script>
+    const API_URL = 'https://novelneko.fr/downloader/webnovels/novelfrance/api.php';
+    
+    let currentMode = 'all';
+    let isDownloading = false;
+    let totalChapters = 667;
+
+    function showError(message) {
+      const errorEl = document.getElementById('error-msg');
+      errorEl.textContent = '⚠️ ' + message;
+      errorEl.classList.add('active');
+      setTimeout(() => errorEl.classList.remove('active'), 5000);
+    }
+
+    async function detectChapters() {
+      const urlInput = document.getElementById('novel-url');
+      const chapterInfo = document.getElementById('chapter-info');
+      
+      if (!urlInput.value.trim()) {
+        chapterInfo.style.display = 'none';
+        return;
+      }
+
+      chapterInfo.style.display = 'block';
+      chapterInfo.textContent = 'Détection en cours... ⏳';
+
+      try {
+        const response = await fetch(API_URL + '?action=detect-chapters', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url: urlInput.value })
+        });
+
+        const data = await response.json();
+        
+        if (data.chapters) {
+          totalChapters = data.chapters;
+          document.getElementById('total-chapters').value = totalChapters;
+          chapterInfo.innerHTML = `✓ ${totalChapters} chapitres détectés`;
+          chapterInfo.style.color = '#00ffaa';
+          updateEstimatedSize();
+          setTimeout(() => chapterInfo.style.display = 'none', 3000);
+        } else {
+          throw new Error(data.error || 'Impossible de détecter les chapitres');
+        }
+      } catch (error) {
+        chapterInfo.innerHTML = `✗ Erreur: ${error.message}`;
+        chapterInfo.style.color = '#ff6b6b';
+      }
+    }
+
+    async function updateEstimatedSize() {
+      try {
+        const [start, end] = getChapterRange();
+        const count = end - start + 1;
+
+        const response = await fetch(API_URL + '?action=estimate-size', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chapters: count })
+        });
+
+        const data = await response.json();
+        const sizeMB = data.size_mb || 50;
+        document.getElementById('file-size').textContent = `~${sizeMB.toFixed(1)} MB`;
+      } catch (error) {
+        console.log('Estimation taille:', error.message);
+      }
+    }
+
+    function selectMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-btn').forEach((btn) => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const rangeInputs = document.getElementById('range-inputs');
+      const singleInput = document.getElementById('single-input');
+
+      document.getElementById('error-msg').classList.remove('active');
+
+      if (mode === 'range') {
+        rangeInputs.classList.add('active');
+        singleInput.classList.remove('active');
+      } else if (mode === 'single') {
+        singleInput.classList.add('active');
+        rangeInputs.classList.remove('active');
+      } else {
+        rangeInputs.classList.remove('active');
+        singleInput.classList.remove('active');
+      }
+      
+      updateEstimatedSize();
+    }
+
+    function getChapterRange() {
+      const total = parseInt(document.getElementById('total-chapters').value) || 667;
+
+      if (currentMode === 'all') {
+        return [1, total];
+      } else if (currentMode === 'test') {
+        return [1, 10];
+      } else if (currentMode === 'range') {
+        const start = parseInt(document.getElementById('start-ch').value) || 1;
+        const end = parseInt(document.getElementById('end-ch').value) || 100;
+
+        if (start > end) {
+          throw new Error('Le chapitre de début doit être inférieur au chapitre de fin');
+        }
+        if (start < 1 || end > total) {
+          throw new Error(`Les chapitres doivent être entre 1 et ${total}`);
+        }
+
+        return [start, end];
+      } else if (currentMode === 'single') {
+        const ch = parseInt(document.getElementById('single-ch').value) || 1;
+        if (ch < 1 || ch > total) {
+          throw new Error(`Le chapitre doit être entre 1 et ${total}`);
+        }
+        return [ch, ch];
+      }
+    }
+
+    async function startDownload() {
+      if (isDownloading) return;
+
+      document.getElementById('error-msg').classList.remove('active');
+
+      try {
+        const url = document.getElementById('novel-url').value;
+        if (!url.trim()) {
+          throw new Error('Veuillez entrer une URL valide');
+        }
+
+        const [start, end] = getChapterRange();
+        const total = end - start + 1;
+
+        isDownloading = true;
+        document.getElementById('download-btn').disabled = true;
+        document.getElementById('progress-section').classList.add('active');
+        document.getElementById('file-info').classList.add('active');
+        document.getElementById('success-msg').classList.remove('active');
+
+        const filename = 
+          currentMode === 'test' ? 'NovelFrance_Test.zip' :
+          currentMode === 'single' ? `NovelFrance_Ch${start}.zip` :
+          `NovelFrance_${start}-${end}.zip`;
+
+        document.getElementById('file-name').textContent = filename;
+
+        let progress = 0;
+        const progressInterval = setInterval(() => {
+          if (progress < 90) {
+            progress += Math.random() * 15;
+          }
+          
+          const percent = Math.min(100, Math.floor(progress));
+          document.getElementById('progress-bar').style.width = percent + '%';
+          document.getElementById('progress-percent').textContent = percent;
+          document.getElementById('progress-text').textContent = `${Math.floor((percent / 100) * total)}/${total} chapitres`;
+
+          let statusMsg = '';
+          if (percent < 30) {
+            statusMsg = `⏳ Scraping du site... ${percent}%`;
+          } else if (percent < 70) {
+            statusMsg = `📥 Téléchargement des chapitres... ${percent}%`;
+          } else if (percent < 95) {
+            statusMsg = `📦 Compression en cours... ${100 - percent}% restant`;
+          } else {
+            statusMsg = `✨ Finalisation et création du .zip...`;
+          }
+
+          document.getElementById('status-text').textContent = statusMsg;
+        }, 300);
+
+        const response = await fetch(API_URL + '?action=download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url: url,
+            start: start,
+            end: end,
+            filename: filename
+          })
+        });
+
+        clearInterval(progressInterval);
+
+        if (response.ok) {
+          const blob = await response.blob();
+          const downloadUrl = window.URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = downloadUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          window.URL.revokeObjectURL(downloadUrl);
+          document.body.removeChild(a);
+
+          document.getElementById('progress-bar').style.width = '100%';
+          document.getElementById('progress-percent').textContent = '100';
+          document.getElementById('status-text').textContent = `✓ ${total} chapitres téléchargés et compressés !`;
+          document.getElementById('success-msg').classList.add('active');
+        } else {
+          const error = await response.json();
+          throw new Error(error.error || 'Erreur de téléchargement');
+        }
+      } catch (error) {
+        showError(error.message);
+      } finally {
+        isDownloading = false;
+        document.getElementById('download-btn').disabled = false;
+      }
+    }
+
+    window.addEventListener('load', detectChapters);
+  </script>
+</body>
+</html>

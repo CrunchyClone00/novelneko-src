@@ -1,0 +1,338 @@
+[
+  {
+    "title": "Mushoku Tensei",
+    "image": "mushoku-tensei/cover.jpg",
+    "link": "mushoku-tensei/",
+    "subtitle": "26 volumes"
+  },
+  {
+    "title": "Mushoku Tensei: Redundancy",
+    "image": "redundancy/cover.jpg",
+    "link": "redundancy/",
+    "subtitle": "3 volumes"
+  },
+  {
+    "title": "Re:Zero − Re:vivre dans un autre monde à partir de zéro",
+    "image": "rezero/cover.jpg",
+    "link": "rezero/",
+    "subtitle": "29 volumes + Ex"
+  },
+  {
+    "title": "The Beginning After The End",
+    "image": "tbate/cover.jpg",
+    "link": "tbate/",
+    "subtitle": "12 volumes"
+  },
+  {
+    "title": "Classroom of the Elite Year 1",
+    "image": "coteY1/cover.jpg",
+    "link": "coteY1/",
+    "subtitle": "14 volumes"
+  },
+  {
+    "title": "Classroom of the Elite Year 2",
+    "image": "coteY2/cover.jpg",
+    "link": "coteY2/",
+    "subtitle": "18 volumes"
+  },
+  {
+    "title": "Classroom of the Elite Year 3",
+    "image": "coteY3/cover.jpg",
+    "link": "coteY3/",
+    "subtitle": "4 volumes"
+  },
+  {
+    "title": "Rascal Does Not Dream of Bunny Girl Senpai",
+    "image": "bunny-girl-senpai/cover.jpg",
+    "link": "bunny-girl-senpai/",
+    "subtitle": "7 volumes"
+  },
+  {
+    "title": "The World's Finest Assassin Gets Reincarnated in Another World",
+    "image": "the-worlds-finest-assassin/cover.jpg",
+    "link": "the-worlds-finest-assassin/",
+    "subtitle": "7 volumes"
+  },
+  {
+    "title": "The Eminence in Shadow",
+    "image": "the-eminence-in-shadow/cover.jpg",
+    "link": "the-eminence-in-shadow/",
+    "subtitle": "7 volumes"
+  },
+  {
+    "title": "Seirei Gensouki: Spirit Chronicles",
+    "image": "seirei-gensouki/cover.jpg",
+    "link": "seirei-gensouki/",
+    "subtitle": "27 volumes"
+  },
+  {
+    "title": "Sword Art Online",
+    "image": "sword-art-online/cover.jpg",
+    "link": "sword-art-online/",
+    "subtitle": "27 volumes"
+  },
+  {
+    "title": "The Irregular at Magic High School",
+    "image": "the-irregular-at-magic-high-school/cover.jpg",
+    "link": "the-irregular-at-magic-high-school/",
+    "subtitle": "2 volumes"
+  },
+  {
+    "title": "DanMachi: La Légende des Familias",
+    "image": "danmachi/cover.jpg",
+    "link": "danmachi/",
+    "subtitle": "8 volumes"
+  },
+  {
+    "title": "An Archdemon's Dilemma: How to Love Your Elf Bride",
+    "image": "an-archdemons-dilemma-how-to-love-your-elf-bride/cover.jpg",
+    "link": "an-archdemons-dilemma-how-to-love-your-elf-bride/",
+    "subtitle": "18 volumes"
+  },
+  {
+    "title": "Welcome to Japan, Ms. Elf!",
+    "image": "welcome-to-japan-ms-elf/cover.jpg",
+    "link": "welcome-to-japan-ms-elf/",
+    "subtitle": "9 volumes"
+  },
+  {
+    "title": "The Angel Next Door Spoils Me Rotten",
+    "image": "the-angel-next-door-spoils-me-rotten/cover.jpg",
+    "link": "the-angel-next-door-spoils-me-rotten/",
+    "subtitle": "1 volume"
+  },
+  {
+    "title": "Days with My Stepsister",
+    "image": "days-with-my-stepsister/cover.jpg",
+    "link": "days-with-my-stepsister/",
+    "subtitle": "2 volumes"
+  },
+  {
+    "title": "Les Carnets de l'Apothicaire",
+    "image": "les-carnets-de-lapothicaire/cover.jpg",
+    "link": "les-carnets-de-lapothicaire/",
+    "subtitle": "8 volumes"
+  },
+  {
+    "title": "Goblin Slayer",
+    "image": "goblin-slayer/cover.jpg",
+    "link": "goblin-slayer/",
+    "subtitle": "1 volume"
+  },
+  {
+    "title": "Alya Sometimes Hides Her Feelings in Russian",
+    "image": "alya-sometimes-hides-her-feelings-in-russian/cover.jpg",
+    "link": "alya-sometimes-hides-her-feelings-in-russian/",
+    "subtitle": "7 volumes"
+  },
+  {
+    "title": "Omniscient Reader's Viewpoint",
+    "image": "omniscient-reader-viewpoint/cover.jpg",
+    "link": "omniscient-reader-viewpoint/",
+    "subtitle": "3 volumes"
+  },
+  {
+    "title": "Reign of the Seven Spellblades",
+    "image": "reign-of-the-seven-spellblades/cover.jpg",
+    "link": "reign-of-the-seven-spellblades/",
+    "subtitle": "14 volumes"
+  },
+  {
+    "title": "The Too-Perfect Saint: Tossed Aside by My Fiancé and Sold to Another Kingdom",
+    "image": "the-too-perfect-saint/cover.jpg",
+    "link": "the-too-perfect-saint/",
+    "subtitle": "5 volumes"
+  },
+  {
+    "title": "Violet Evergarden",
+    "image": "violet-evergarden/cover.jpg",
+    "link": "violet-evergarden/",
+    "subtitle": "5 volumes"
+  },
+  {
+    "title": "Biblia Koshodô no Jiken Techô",
+    "image": "biblia-koshodou-no-jiken-techou/cover.jpg",
+    "link": "biblia-koshodou-no-jiken-techou/",
+    "subtitle": "1 volume"
+  },
+  {
+    "title": "Hyouka",
+    "image": "hyouka/cover.jpg",
+    "link": "hyouka/",
+    "subtitle": "7 volumes"
+  },
+  {
+    "title": "KonoSuba",
+    "image": "konosuba/cover.jpg",
+    "link": "konosuba/",
+    "subtitle": "2 volumes"
+  },
+  {
+    "title": "Gekkou",
+    "image": "gekkou/cover.jpg",
+    "link": "gekkou/",
+    "subtitle": "1 volume"
+  },
+  {
+    "title": "Secrets Of The Silent Witch",
+    "image": "secrets-of-the-silent-witch/cover.jpg",
+    "link": "secrets-of-the-silent-witch/",
+    "subtitle": "5 volumes"
+  },
+  {
+    "title": "Chitose Is in the Ramune Bottle",
+    "image": "chitose-is-in-the-ramune-bottle/cover.jpg",
+    "link": "chitose-is-in-the-ramune-bottle/",
+    "subtitle": "2 volumes"
+  },
+  {
+    "title": "Sukasuka",
+    "image": "sukasuka/cover.jpg",
+    "link": "sukasuka/",
+    "subtitle": "6 volumes"
+  },
+  {
+    "title": "Grimgar of Fantasy and Ash",
+    "image": "grimgar-of-fantasy-and-ash/cover.jpg",
+    "link": "grimgar-of-fantasy-and-ash/",
+    "subtitle": "12 volumes"
+  },
+  {
+    "title": "Sword of the Demon Hunter: Kijin Gentosho",
+    "image": "sword-of-the-demon-hunter/cover.jpg",
+    "link": "sword-of-the-demon-hunter/",
+    "subtitle": "11 volumes"
+  },
+  {
+    "title": "Kantan na Enquete desu",
+    "image": "kantan-na-enquete-desu/cover.jpg",
+    "link": "kantan-na-enquete-desu/",
+    "subtitle": "2 volumes"
+  },
+  {
+    "title": "Kamisu Reina Series",
+    "image": "kamisu-reina-series/cover.jpg",
+    "link": "kamisu-reina-series/",
+    "subtitle": "1 volume"
+  },
+  {
+    "title": "My Big Sister Lives in a Fantasy World",
+    "image": "my-big-sister-lives-in-a-fantasy-world/cover.jpg",
+    "link": "my-big-sister-lives-in-a-fantasy-world/",
+    "subtitle": "7 volumes"
+  },
+  {
+    "title": "The Insipid Prince",
+    "image": "the-insipid-prince/cover.jpg",
+    "link": "the-insipid-prince/",
+    "subtitle": "3 volumes"
+  },
+  {
+    "title": "Tunnel to Summer",
+    "image": "tunnel-to-summer/cover.jpg",
+    "link": "tunnel-to-summer/",
+    "subtitle": "1 volume"
+  },
+  {
+    "title": "Fate/Strange Fake",
+    "image": "fate-strange-fake/cover.jpg",
+    "link": "fate-strange-fake/",
+    "subtitle": "9 volumes"
+  },
+  {
+    "title": "Chuunibyou Demo Koi ga Shitai!",
+    "image": "chuunibyou-demo-koi-ga-shitai/cover.jpg",
+    "link": "chuunibyou-demo-koi-ga-shitai/",
+    "subtitle": "3 volumes"
+  },
+  {
+    "title": "Classroom for Heroes",
+    "image": "classroom-for-heroes/cover.jpg",
+    "link": "classroom-for-heroes/",
+    "subtitle": "4 volumes"
+  },
+  {
+    "title": "The Misfit of Demon King Academy",
+    "image": "the-misfit-of-demon-king-academy/cover.jpg",
+    "link": "the-misfit-of-demon-king-academy/",
+    "subtitle": "2 volumes"
+  },
+  {
+    "title": "Kuma Kuma Kuma Bear",
+    "image": "kuma-kuma-kuma-bear/cover.jpg",
+    "link": "kuma-kuma-kuma-bear/",
+    "subtitle": "5 volumes"
+  },
+  {
+    "title": "The Bloodline",
+    "image": "the-bloodline/cover.jpg",
+    "link": "the-bloodline/",
+    "subtitle": "1 volume"
+  },
+  {
+    "title": "La Fierté d'Assassin",
+    "image": "assassins-pride/cover.jpg",
+    "link": "assassins-pride/",
+    "subtitle": "1 volume"
+  },
+  {
+    "title": "Chivalry of a Failed Knight",
+    "image": "chivalry-of-a-failed-knight/cover.jpg",
+    "link": "chivalry-of-a-failed-knight/",
+    "subtitle": "19 volumes"
+  },
+  {
+    "title": "Wise Man's Grandchild",
+    "image": "wise-mans-grandchild/cover.jpg",
+    "link": "wise-mans-grandchild/",
+    "subtitle": "9 volumes"
+  },
+  {
+    "title": "Sentenced to Be a Hero",
+    "image": "sentenced-to-be-a-hero/cover.jpg",
+    "link": "sentenced-to-be-a-hero/",
+    "subtitle": "3 volumes"
+  },
+  {
+    "title": "Eighty Six",
+    "image": "eighty-six/cover.jpg",
+    "link": "eighty-six/",
+    "subtitle": "13 volumes + 2 volumes (Alter)"
+  },
+  {
+    "title": "3 Days of Happiness",
+    "image": "3-days-of-happiness/cover.jpg",
+    "link": "3-days-of-happiness/",
+    "subtitle": "1 volume"
+  },
+  {
+    "title": "Cheat Skill Level Up",
+    "image": "cheat-skill-level-up/cover.jpg",
+    "link": "cheat-skill-level-up/",
+    "subtitle": "19 volumes"
+  },
+  {
+    "title": "High School DxD",
+    "image": "high-school-dxd/cover.jpg",
+    "link": "high-school-dxd/",
+    "subtitle": "25 volumes"
+  },
+  {
+    "title": "Ichiokunen Button wo Rendashita Ore wa", 
+    "image": "ichiokunen-button-wo-rendashita-ore-wa/cover.jpg",
+    "link": "ichiokunen-button-wo-rendashita-ore-wa/",
+    "subtitle": "3 volumes"
+  },
+  {
+    "title": "Saijo no Osewa - Takane no Hana Darakena Meimon Kou de, Gakuin Ichi no Ojou-sama", 
+    "image": "saijo-no-osewa/cover.jpg",
+    "link": "saijo-no-osewa/",
+    "subtitle": "3 volumes"
+  },
+  {
+    "title": "Moi, quand je me réincarne en Slime", 
+    "image": "moi-quand-je-me-reincarne-en-slime/cover.jpg",
+    "link": "moi-quand-je-me-reincarne-en-slime/",
+    "subtitle": "23 volumes"
+  }
+]

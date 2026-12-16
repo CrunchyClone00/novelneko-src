@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SyoFrance — Syosetu → FR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --accent:   #ff6b35;
+      --accent2:  #ffb347;
+      --glow:     rgba(255,107,53,.18);
+      --glass:    rgba(14,10,6,.72);
+      --border:   rgba(255,107,53,.18);
+      --text:     rgba(255,240,228,.9);
+      --muted:    rgba(255,220,190,.5);
+      --success:  #4dffb4;
+      --error:    #ff5f6d;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Syne', sans-serif;
+      color: var(--text);
+      background: #080603;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+    body::-webkit-scrollbar { display: none; }
+
+
+    .bg {
+      position: fixed; inset: 0; z-index: -3;
+      background: url('https://wallpapers.com/images/hd/blue-4k-space-nebula-hd-x8cxcv8kv8nifawc.jpg') center/cover no-repeat;
+      opacity: .25;
+      filter: hue-rotate(200deg) saturate(1.4);
+    }
+    .bg-glow {
+      position: fixed; inset: 0; z-index: -2;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 35%, rgba(255,107,53,.12), transparent),
+        radial-gradient(ellipse 40% 40% at 15% 70%, rgba(255,179,71,.07), transparent),
+        radial-gradient(ellipse 30% 30% at 85% 20%, rgba(255,80,30,.06), transparent);
+    }
+    .bg-blur {
+      position: fixed; inset: 0; z-index: -1;
+      backdrop-filter: blur(70px);
+    }
+
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 60px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      animation: rise .7s cubic-bezier(.22,1,.36,1) both;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+
+    .header { text-align: center; }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 0 24px var(--glow);
+    }
+    .logo-text {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+      letter-spacing: .4px;
+    }
+
+
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 28px 24px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 48px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,180,100,.08);
+      transition: border-color .3s;
+    }
+    .card:hover { border-color: rgba(255,107,53,.3); }
+
+
+    .field { margin-bottom: 20px; }
+    .field:last-child { margin-bottom: 0; }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input[type="url"],
+    input[type="number"] {
+      width: 100%;
+      padding: 11px 15px;
+      background: rgba(255,120,50,.07);
+      border: 1.5px solid rgba(255,107,53,.2);
+      border-radius: 11px;
+      color: var(--text);
+      font-size: 14px;
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+      transition: all .25s;
+    }
+    input::placeholder { color: rgba(255,200,160,.3); }
+    input:hover  { border-color: rgba(255,107,53,.38); background: rgba(255,120,50,.1); }
+    input:focus  { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,107,53,.15); background: rgba(255,120,50,.12); }
+
+
+    .detect-tag {
+      display: inline-block;
+      margin-top: 7px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-family: 'DM Mono', monospace;
+      font-weight: 500;
+      background: rgba(77,255,180,.1);
+      border: 1px solid rgba(77,255,180,.25);
+      color: var(--success);
+      display: none;
+    }
+    .detect-tag.err { background: rgba(255,95,109,.1); border-color: rgba(255,95,109,.25); color: var(--error); }
+
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .mode-btn {
+      padding: 10px 6px;
+      border: 1.5px solid rgba(255,107,53,.2);
+      background: rgba(255,107,53,.06);
+      color: var(--muted);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: 'Syne', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      transition: all .22s;
+    }
+    .mode-btn:hover  { background: rgba(255,107,53,.14); border-color: rgba(255,107,53,.4); color: var(--text); }
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(255,107,53,.35), rgba(255,179,71,.22));
+      border-color: rgba(255,107,53,.7);
+      color: var(--accent2);
+      box-shadow: 0 4px 18px rgba(255,107,53,.2);
+    }
+
+
+    .range-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+      opacity: .28;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .range-row.on { opacity: 1; pointer-events: all; }
+
+    .single-row {
+      margin-bottom: 20px;
+      opacity: .28;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    .single-row.on { opacity: 1; pointer-events: all; }
+
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: rgba(255,107,53,.07);
+      border: 1.5px solid rgba(255,107,53,.18);
+      border-radius: 11px;
+      margin-bottom: 20px;
+      cursor: pointer;
+      transition: all .22s;
+      user-select: none;
+    }
+    .toggle-row:hover { background: rgba(255,107,53,.12); border-color: rgba(255,107,53,.35); }
+    .toggle-row.on    { background: rgba(255,107,53,.15); border-color: rgba(255,107,53,.5); }
+
+    .toggle-label { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .toggle-sub   { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; margin-top: 2px; }
+
+    .toggle-pill {
+      width: 42px; height: 24px;
+      background: rgba(255,255,255,.12);
+      border-radius: 12px;
+      position: relative;
+      transition: background .22s;
+      flex-shrink: 0;
+    }
+    .toggle-row.on .toggle-pill { background: var(--accent); }
+    .toggle-pill::after {
+      content: '';
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 18px; height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform .22s;
+      box-shadow: 0 1px 4px rgba(0,0,0,.3);
+    }
+    .toggle-row.on .toggle-pill::after { transform: translateX(18px); }
+
+
+    .progress-section { display: none; margin-bottom: 20px; }
+    .progress-section.on { display: block; animation: fadeIn .35s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; } }
+
+    .prog-bar-wrap {
+      height: 6px;
+      background: rgba(255,107,53,.12);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255,107,53,.15);
+    }
+    .prog-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 6px;
+      box-shadow: 0 0 12px rgba(255,107,53,.6);
+      transition: width .4s cubic-bezier(.4,0,.2,1);
+    }
+    .prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-family: 'DM Mono', monospace;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .prog-pct { color: var(--accent2); font-weight: 700; font-size: 14px; }
+    .prog-status {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-family: 'DM Mono', monospace;
+    }
+
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 24px;
+      background: linear-gradient(135deg, rgba(255,107,53,.55), rgba(255,179,71,.38));
+      border: 1.5px solid rgba(255,107,53,.5);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .28s cubic-bezier(.4,0,.2,1);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(255,107,53,.25);
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+      transition: left .5s;
+    }
+    .btn-primary:hover:not(:disabled)::before { left: 100%; }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255,107,53,.38);
+      border-color: rgba(255,107,53,.8);
+    }
+    .btn-primary:active:not(:disabled) { transform: translateY(0); }
+    .btn-primary:disabled { opacity: .4; cursor: not-allowed; }
+
+    .result-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      background: rgba(77,255,180,.06);
+      border: 1px solid rgba(77,255,180,.2);
+      border-radius: 12px;
+    }
+    .result-box.on { display: block; animation: fadeIn .35s ease; }
+
+    .result-file {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+    }
+    .result-file .icon { font-size: 20px; }
+    .result-file .name { flex: 1; color: var(--text); }
+    .result-file .size { color: var(--muted); font-size: 11px; }
+
+    .result-ok {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(77,255,180,.15);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--success);
+      display: none;
+    }
+    .result-ok.on { display: block; }
+
+    .err-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(255,95,109,.1);
+      border: 1.5px solid rgba(255,95,109,.25);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--error);
+      font-family: 'DM Mono', monospace;
+    }
+    .err-msg.on { display: block; animation: fadeIn .3s ease; }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      color: rgba(255,200,160,.25);
+      letter-spacing: .5px;
+    }
+
+    @media (max-width: 480px) {
+      .modes { grid-template-columns: repeat(2, 1fr); }
+      .card  { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="bg-glow"></div>
+  <div class="bg-blur"></div>
+
+  <div class="page">
+    <div class="wrap">
+
+      <!-- Header -->
+      <div class="header">
+        <div class="logo">
+          <div class="logo-icon">🌸</div>
+          <span class="logo-text">Syosetu</span>
+        </div>
+        <p class="tagline">syosetu.com → français · scrape &amp; translate</p>
+      </div>
+
+      <div class="card">
+
+
+        <div class="field">
+          <label>🔗 URL Syosetu</label>
+          <input id="url" type="url"
+            placeholder="https://ncode.syosetu.com/n7707dt/"
+            value="https://ncode.syosetu.com/n7707dt/"
+            oninput="onUrlChange()" />
+          <span id="detect-tag" class="detect-tag"></span>
+        </div>
+
+        <div class="field">
+          <label>📚 Nombre total de chapitres</label>
+          <input id="total" type="number" min="1" max="9999" value="316" oninput="onRangeChange()" />
+        </div>
+
+        <div class="field">
+          <label>📥 Mode</label>
+          <div class="modes">
+            <button class="mode-btn active" data-mode="all"    onclick="setMode('all',this)">Tous</button>
+            <button class="mode-btn"        data-mode="test"   onclick="setMode('test',this)">Test ×10</button>
+            <button class="mode-btn"        data-mode="range"  onclick="setMode('range',this)">Plage</button>
+            <button class="mode-btn"        data-mode="single" onclick="setMode('single',this)">Un seul</button>
+          </div>
+        </div>
+
+        <div class="range-row" id="range-row">
+          <input type="number" id="start-ch" placeholder="De" min="1" value="1" oninput="onRangeChange()">
+          <input type="number" id="end-ch"   placeholder="À"  min="1" value="50" oninput="onRangeChange()">
+        </div>
+
+        <div class="single-row" id="single-row">
+          <input type="number" id="single-ch" placeholder="Numéro" min="1" value="1" oninput="onRangeChange()" style="width:100%">
+        </div>
+
+        <div class="toggle-row" id="translate-toggle" onclick="toggleTranslate()">
+          <div>
+            <div class="toggle-label">🇯🇵→🇫🇷 Traduction automatique</div>
+            <div class="toggle-sub">Google Translate · cascade 3 services · parallel</div>
+          </div>
+          <div class="toggle-pill"></div>
+        </div>
+
+
+        <div class="progress-section" id="progress-section">
+          <div class="prog-bar-wrap"><div class="prog-bar" id="prog-bar"></div></div>
+          <div class="prog-meta">
+            <span id="prog-text">0 / 0 chapitres</span>
+            <span class="prog-pct"><span id="prog-pct">0</span>%</span>
+          </div>
+          <div class="prog-status" id="prog-status">Préparation…</div>
+        </div>
+
+        <div class="field">
+          <button class="btn-primary" id="dl-btn" onclick="startDownload()">
+            ⬇ Lancer le téléchargement
+          </button>
+          <div class="err-msg" id="err-msg"></div>
+        </div>
+
+        <!-- Result -->
+        <div class="result-box" id="result-box">
+          <div class="result-file">
+            <span class="icon">📦</span>
+            <span class="name" id="res-name">archive.zip</span>
+            <span class="size" id="res-size">~5 MB</span>
+          </div>
+          <div class="result-ok" id="res-ok">✓ ZIP téléchargé avec succès !</div>
+        </div>
+
+      </div>
+
+
+    </div>
+  </div>
+
+  <script>
+    const API = 'https://novelneko.fr/downloader/webnovels/syosetu/api.php';
+
+    let mode       = 'all';
+    let busy       = false;
+    let doTranslate = false;
+    let detectTimer = null;
+
+    function onUrlChange() {
+      clearTimeout(detectTimer);
+      detectTimer = setTimeout(detectChapters, 700);
+    }
+
+    async function detectChapters() {
+      const url = document.getElementById('url').value.trim();
+      const tag = document.getElementById('detect-tag');
+      if (!url) { tag.style.display = 'none'; return; }
+
+      tag.className = 'detect-tag';
+      tag.textContent = '⏳ Détection…';
+      tag.style.display = 'inline-block';
+
+      try {
+        const r = await fetch(API + '?action=detect', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+        const d = await r.json();
+        if (d.chapters) {
+          document.getElementById('total').value = d.chapters;
+          tag.textContent = `✓ ${d.chapters} chapitres détectés · ncode: ${d.ncode}`;
+          updateSize();
+          setTimeout(() => { tag.style.display = 'none'; }, 4000);
+        } else throw new Error(d.error || 'inconnu');
+      } catch (e) {
+        tag.className = 'detect-tag err';
+        tag.textContent = `✗ ${e.message}`;
+      }
+    }
+
+    function setMode(m, btn) {
+      mode = m;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('range-row').classList.toggle('on',  m === 'range');
+      document.getElementById('single-row').classList.toggle('on', m === 'single');
+      hideError();
+      updateSize();
+    }
+
+    function toggleTranslate() {
+      doTranslate = !doTranslate;
+      document.getElementById('translate-toggle').classList.toggle('on', doTranslate);
+      updateSize();
+    }
+
+    function getRange() {
+      const total = parseInt(document.getElementById('total').value) || 316;
+      if (mode === 'all')    return [1, total];
+      if (mode === 'test')   return [1, Math.min(10, total)];
+      if (mode === 'single') {
+        const ch = parseInt(document.getElementById('single-ch').value) || 1;
+        if (ch < 1 || ch > total) throw new Error(`Chapitre hors limites (1–${total})`);
+        return [ch, ch];
+      }
+      // range
+      const s = parseInt(document.getElementById('start-ch').value) || 1;
+      const e = parseInt(document.getElementById('end-ch').value)   || 50;
+      if (s > e) throw new Error('Le début doit être ≤ à la fin');
+      if (s < 1 || e > total) throw new Error(`Plage hors limites (1–${total})`);
+      return [s, e];
+    }
+
+    function onRangeChange() { updateSize(); }
+
+    async function updateSize() {
+      try {
+        const [s, e] = getRange();
+        const count  = e - s + 1;
+        const r = await fetch(API + '?action=estimate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chapters: count, translate: doTranslate })
+        });
+        const d = await r.json();
+        document.getElementById('res-size').textContent = `~${(d.size_mb||5).toFixed(1)} MB`;
+      } catch(_) {}
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('err-msg');
+      el.textContent = '⚠ ' + msg;
+      el.classList.add('on');
+    }
+    function hideError() {
+      document.getElementById('err-msg').classList.remove('on');
+    }
+
+    let progInterval = null;
+
+    function startFakeProgress(total) {
+      let prog = 0;
+      const progEl  = document.getElementById('prog-bar');
+      const pctEl   = document.getElementById('prog-pct');
+      const textEl  = document.getElementById('prog-text');
+      const statusEl = document.getElementById('prog-status');
+      document.getElementById('progress-section').classList.add('on');
+
+      progInterval = setInterval(() => {
+        if (prog < 88) prog += Math.random() * 8;
+        const pct = Math.min(88, Math.floor(prog));
+        progEl.style.width = pct + '%';
+        pctEl.textContent  = pct;
+        textEl.textContent = `~${Math.floor(pct / 100 * total)} / ${total} chapitres`;
+
+        if      (pct < 25)  statusEl.textContent = `⏳ Connexion à Syosetu…`;
+        else if (pct < 55)  statusEl.textContent = `📥 Scraping en parallèle… ${pct}%`;
+        else if (pct < 75)  statusEl.textContent = doTranslate
+                              ? `🇫🇷 Traduction batch en cours… ${pct}%`
+                              : `📦 Construction du ZIP… ${pct}%`;
+        else                statusEl.textContent = `✨ Finalisation…`;
+      }, 350);
+    }
+
+    function endProgress(total) {
+      clearInterval(progInterval);
+      const progEl  = document.getElementById('prog-bar');
+      const pctEl   = document.getElementById('prog-pct');
+      const textEl  = document.getElementById('prog-text');
+      const statusEl = document.getElementById('prog-status');
+      progEl.style.width = '100%';
+      pctEl.textContent  = '100';
+      textEl.textContent = `${total} / ${total} chapitres`;
+      statusEl.textContent = doTranslate
+        ? `✓ Scraping + traduction terminés !`
+        : `✓ Scraping terminé !`;
+    }
+
+    async function startDownload() {
+      if (busy) return;
+      hideError();
+
+      let start, end;
+      try {
+        [start, end] = getRange();
+      } catch(e) { showError(e.message); return; }
+
+      const url = document.getElementById('url').value.trim();
+      if (!url) { showError('Veuillez entrer une URL Syosetu'); return; }
+
+      const total    = end - start + 1;
+      const suffix   = mode === 'test' ? '_Test' : mode === 'single' ? `_Ch${start}` : `_${start}-${end}`;
+      const filename = `Syosetu${suffix}${doTranslate ? '_FR' : ''}.zip`;
+
+      busy = true;
+      document.getElementById('dl-btn').disabled = true;
+      document.getElementById('res-ok').classList.remove('on');
+      document.getElementById('result-box').classList.add('on');
+      document.getElementById('res-name').textContent = filename;
+
+      startFakeProgress(total);
+
+      try {
+        const resp = await fetch(API + '?action=download', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, start, end, translate: doTranslate, filename })
+        });
+
+        endProgress(total);
+
+        if (resp.ok) {
+          const blob = await resp.blob();
+          const a    = document.createElement('a');
+          a.href     = URL.createObjectURL(blob);
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          URL.revokeObjectURL(a.href);
+          document.body.removeChild(a);
+          document.getElementById('res-ok').classList.add('on');
+        } else {
+          const err = await resp.json().catch(() => ({ error: 'Erreur serveur' }));
+          throw new Error(err.error || 'Réponse inattendue du serveur');
+        }
+      } catch(e) {
+        clearInterval(progInterval);
+        showError(e.message);
+      } finally {
+        busy = false;
+        document.getElementById('dl-btn').disabled = false;
+      }
+    }
+
+    window.addEventListener('load', () => {
+      detectChapters();
+      updateSize();
+    });
+  </script>
+</body>
+</html>

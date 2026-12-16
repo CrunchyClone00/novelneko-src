@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NovelNeko</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html, body {
+      height: 100%;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      zoom: 90%;
+    }
+    
+    body::-webkit-scrollbar { display: none; }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      color: white;
+      background: #000;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+    
+    .background {
+      position: fixed;
+      inset: 0;
+      background: url('https://wallpapers.com/images/hd/blue-4k-space-nebula-hd-x8cxcv8kv8nifawc.jpg') center/cover no-repeat;
+      z-index: -3;
+      opacity: 0.4;
+    }
+    
+    .glow-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 40%, rgba(0, 255, 200, 0.15), transparent 60%),
+                  radial-gradient(circle at 20% 80%, rgba(100, 200, 255, 0.1), transparent 70%),
+                  radial-gradient(circle at 80% 20%, rgba(100, 150, 255, 0.08), transparent 60%);
+      z-index: -2;
+    }
+    
+    .blur-layer {
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(80px);
+      z-index: -1;
+    }
+    
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5vw;
+    }
+    
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+      max-width: 580px;
+      width: 100%;
+      animation: fadeInUp 0.8s ease 0.2s both;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .hero-title {
+      font-size: clamp(36px, 7vw, 56px);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #b0ffd8, #00ffaa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -1px;
+      text-shadow: 0 0 30px rgba(176, 255, 216, 0.2);
+    }
+    
+    .hero-subtitle {
+      font-size: 16px;
+      color: rgba(240, 240, 255, 0.8);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    
+    .form-container {
+      background: rgba(15, 15, 35, 0.65);
+      border: 1px solid rgba(176, 255, 216, 0.15);
+      border-radius: 20px;
+      padding: 32px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 50px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(176, 255, 216, 0.1);
+      width: 100%;
+      transition: all 0.35s ease;
+    }
+    
+    .form-container:hover {
+      border-color: rgba(176, 255, 216, 0.3);
+      box-shadow: 0 16px 60px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(176, 255, 216, 0.15);
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+    }
+    
+    .form-group:last-child {
+      margin-bottom: 0;
+    }
+    
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: rgba(240, 240, 255, 0.95);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      opacity: 0.9;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(176, 255, 216, 0.2);
+      border-radius: 12px;
+      background: rgba(30, 30, 60, 0.6);
+      color: white;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+    
+    input::placeholder {
+      color: rgba(240, 240, 255, 0.4);
+      font-weight: 400;
+    }
+    
+    input:hover, select:hover {
+      background: rgba(40, 40, 80, 0.8);
+      border-color: rgba(176, 255, 216, 0.35);
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      background: rgba(50, 50, 100, 0.9);
+      border-color: rgba(176, 255, 216, 0.6);
+      box-shadow: 0 0 0 3px rgba(176, 255, 216, 0.15);
+    }
+    
+    .chapter-info {
+      background: rgba(40, 40, 80, 0.4);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #b0ffd8;
+      margin-top: 8px;
+      border: 1px solid rgba(176, 255, 216, 0.2);
+    }
+    
+    .mode-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    
+    .mode-btn {
+      padding: 14px 16px;
+      border: 1.5px solid rgba(176, 255, 216, 0.2);
+      background: rgba(30, 30, 60, 0.6);
+      color: rgba(240, 240, 255, 0.8);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    .mode-btn:hover {
+      background: rgba(50, 50, 100, 0.8);
+      border-color: rgba(176, 255, 216, 0.4);
+      transform: translateY(-2px);
+    }
+    
+    .mode-btn.active {
+      background: linear-gradient(135deg, rgba(0, 255, 200, 0.4), rgba(0, 255, 170, 0.3));
+      border-color: rgba(176, 255, 216, 0.8);
+      color: #b0ffd8;
+      box-shadow: 0 8px 24px rgba(0, 255, 200, 0.25), inset 0 1px 1px rgba(176, 255, 216, 0.2);
+      text-shadow: 0 0 12px rgba(176, 255, 216, 0.4);
+    }
+    
+    .range-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+      opacity: 0.3;
+      pointer-events: none;
+      transition: all 0.35s ease;
+    }
+    
+    .range-inputs.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    
+    .progress-section {
+      display: none;
+      margin-bottom: 32px;
+    }
+    
+    .progress-section.active {
+      display: block;
+      animation: slideInDown 0.4s ease;
+    }
+    
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .progress-bar-container {
+      background: rgba(40, 40, 80, 0.6);
+      border-radius: 12px;
+      height: 8px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(176, 255, 216, 0.15);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #00ffcc, #00ffaa, #00ff88);
+      width: 0%;
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 20px rgba(0, 255, 170, 0.8);
+      border-radius: 12px;
+    }
+    
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgba(240, 240, 255, 0.8);
+      font-size: 13px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    
+    .progress-percent {
+      font-weight: 800;
+      color: #b0ffd8;
+      font-size: 16px;
+      text-shadow: 0 0 10px rgba(176, 255, 216, 0.4);
+    }
+    
+    .status-text {
+      color: rgba(240, 240, 255, 0.75);
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+    
+    .download-btn {
+      width: 100%;
+      padding: 14px 24px;
+      border: none;
+      background: linear-gradient(135deg, rgba(0, 255, 200, 0.5), rgba(0, 255, 170, 0.4));
+      color: white;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      box-shadow: 0 8px 24px rgba(0, 255, 170, 0.3);
+      position: relative;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      border: 1.5px solid rgba(176, 255, 216, 0.4);
+    }
+    
+    .download-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+      transition: left 0.5s;
+    }
+    
+    .download-btn:hover:not(:disabled)::before {
+      left: 100%;
+    }
+    
+    .download-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0, 255, 170, 0.45);
+      background: linear-gradient(135deg, rgba(0, 255, 200, 0.6), rgba(0, 255, 170, 0.5));
+      border-color: rgba(176, 255, 216, 0.7);
+    }
+    
+    .download-btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+    
+    .download-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .file-info {
+      background: rgba(30, 30, 60, 0.6);
+      border: 1.5px solid rgba(176, 255, 216, 0.15);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 28px;
+      color: rgba(240, 240, 255, 0.75);
+      font-size: 14px;
+      line-height: 1.8;
+      display: none;
+      backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 1px rgba(176, 255, 216, 0.1);
+    }
+    
+    .file-info.active {
+      display: block;
+      animation: slideInUp 0.4s ease;
+    }
+    
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .file-item {
+      padding: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+    
+    .file-icon {
+      color: #b0ffd8;
+      font-size: 18px;
+      text-shadow: 0 0 8px rgba(176, 255, 216, 0.4);
+    }
+    
+    .success-msg {
+      color: #00ffaa;
+      font-weight: 800;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(0, 255, 170, 0.25);
+      display: none;
+      animation: slideInUp 0.4s ease;
+      text-shadow: 0 0 12px rgba(0, 255, 170, 0.4);
+    }
+    
+    .success-msg.active {
+      display: block;
+    }
+    
+    .error-msg {
+      color: #ff6b6b;
+      font-weight: 700;
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: rgba(255, 107, 107, 0.12);
+      border: 1.5px solid rgba(255, 107, 107, 0.25);
+      border-radius: 10px;
+      display: none;
+      font-size: 13px;
+    }
+    
+    .error-msg.active {
+      display: block;
+      animation: slideInUp 0.3s ease;
+    }
+    
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 120px;
+        min-height: auto;
+        padding-bottom: 40px;
+      }
+      
+      .form-container {
+        padding: 24px;
+      }
+      
+      .hero-title {
+        font-size: 32px;
+      }
+      
+      .mode-selector {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background"></div>
+  <div class="glow-overlay"></div>
+  <div class="blur-layer"></div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div>
+        <h1 class="hero-title">NovelNeko</h1>
+      </div>
+      <div>
+
+        <div style="height: 16px;"></div>
+        <button class="download-btn" id="download-btn" onclick="window.location.href='webnovels/'">
+          Web-Novels
+        </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

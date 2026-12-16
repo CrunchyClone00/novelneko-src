@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Profil - NovelNeko</title>
+  <link rel="stylesheet" href="halloween.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;color:white;background:#000;min-height:100vh;padding:100px 20px 60px;overflow-x:hidden}.background{position:fixed;inset:0;background:url('https://wallpapers.com/images/hd/blue-4k-space-nebula-hd-x8cxcv8kv8nifawc.jpg') center/cover no-repeat;z-index:-3}.glow-overlay{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,rgba(0,255,150,.12),transparent 60%),radial-gradient(circle at 20% 80%,rgba(100,200,255,.08),transparent 70%);z-index:-2}.blur-layer{position:fixed;inset:0;backdrop-filter:blur(80px);z-index:-1}.shell{width:min(980px,100%);margin:0 auto}.panel{background:rgba(255,255,255,.06);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.11);border-radius:20px;padding:34px;box-shadow:0 18px 55px rgba(0,0,0,.48)}.top{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-bottom:28px}.avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,159,67,.8);background:rgba(255,255,255,.08)}h1{font-size:clamp(30px,6vw,44px);margin-bottom:8px}.muted{color:rgba(255,255,255,.7)}.status{color:#ff9f43;font-weight:700;margin-top:10px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:26px 0}.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px}.stat strong{display:block;font-size:1.6rem;color:#ff9f43}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;padding:14px 22px;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,.12);color:white;background:rgba(255,255,255,.08)}.primary{background:rgba(255,107,26,.18);border-color:rgba(255,159,67,.34);color:#ffb26b}.danger{color:#ffb4aa;background:rgba(255,80,60,.1)}.guest{text-align:center}.guest h1{margin-bottom:14px}@media(max-width:620px){.top{grid-template-columns:1fr;text-align:center}.avatar{margin:0 auto}.panel{padding:24px}.actions{flex-direction:column}.btn{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="background"></div><div class="glow-overlay"></div><div class="blur-layer"></div>
+  <main class="shell">
+    <section class="panel" id="panel"><p class="muted">Chargement du profil...</p></section>
+  </main>
+  <script src="auth.js"></script>
+  <script>
+    const panel = document.getElementById('panel');
+    const esc = value => String(value || '').replace(/[&<>'"]/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', "'":'&#39;', '"':'&quot;' }[char]));
+    const formatDate = value => {
+      if (!value) return 'Non disponible';
+      const date = new Date(String(value).replace(' ', 'T'));
+      return Number.isNaN(date.getTime()) ? 'Non disponible' : date.toLocaleDateString('fr-FR', { day:'2-digit', month:'long', year:'numeric' });
+    };
+    const label = item => item.work_type === 'lightnovel' ? `Light Novel - Tome ${item.tome || ''}` : item.work_type === 'manga' ? `Manga - ${item.chapter ? 'Chapitre ' + item.chapter : 'Tome ' + (item.tome || '')}` : `Web Novel - Chapitre ${item.chapter || ''}`;
+
+    async function loadProfile() {
+      try {
+        const session = await fetch('/api/auth/me.php', { credentials:'include' }).then(r => r.json());
+        if (!session.authenticated) {
+          panel.classList.add('guest');
+          panel.innerHTML = `<h1>Profil NovelNeko</h1><p class="muted">Connecte-toi avec Discord pour synchroniser ta progression entre tes appareils.</p><div class="actions"><a class="btn primary" href="/api/auth/discord/start.php?return=/profil.html">Se connecter avec Discord</a><a class="btn" href="/">Retour à NovelNeko</a></div>`;
+          return;
+        }
+        const user = session.user || {};
+        const progress = await fetch('/api/progress/?limit=6', { credentials:'include' }).then(r => r.ok ? r.json() : { items: [] }).catch(() => ({ items: [] }));
+        const avatar = user.avatar_url ? `<img class="avatar" src="${esc(user.avatar_url)}" alt="Avatar Discord">` : '<div class="avatar"></div>';
+        const cards = (progress.items || []).map(item => `<div class="progress-entry"><a class="resume-card" href="${esc(item.last_url)}"><img src="${esc(item.cover || '')}" alt="${esc(item.title)}" onerror="this.style.display='none'"><div class="resume-info"><h3>${esc(item.title)}</h3><span>${esc(label(item))}</span><strong>Continuer</strong></div></a><button type="button" class="remove-progress" data-work-id="${esc(item.work_id)}" data-work-type="${esc(item.work_type)}" title="Supprimer cette progression" aria-label="Supprimer la progression : ${esc(item.title)} (${esc(label(item))})">&times;</button></div>`).join('');
+        panel.innerHTML = `
+          <div class="top">${avatar}<div><h1>${esc(user.display_name || user.username || 'Profil')}</h1><p class="muted">@${esc(user.username || '')}</p><div class="status">Connecte avec Discord</div></div></div>
+          <div class="stats"><div class="stat"><span>Membre depuis</span><strong>${esc(formatDate(user.created_at))}</strong></div><div class="stat"><span>Oeuvres suivies</span><strong>${Number(user.progress_count || 0)}</strong></div></div>
+          ${(progress.items || []).length ? `<section class="resume-section"><h2>Reprendre la lecture</h2><div class="resume-grid">${cards}</div></section>` : ''}
+          <div class="actions"><a class="btn" href="/">Retour a NovelNeko</a><a class="btn danger" href="/api/auth/discord/logout.php?return=/">Se deconnecter</a></div>`;
+      } catch (error) {
+        panel.classList.add('guest');
+        panel.innerHTML = `<h1>Profil NovelNeko</h1><p class="muted">Impossible de charger le profil pour le moment.</p><div class="actions"><a class="btn primary" href="/api/auth/discord/start.php?return=/profil.html">Se connecter avec Discord</a><a class="btn" href="/">Retour</a></div>`;
+      }
+    }
+    loadProfile();
+  </script>
+</body>
+</html>
